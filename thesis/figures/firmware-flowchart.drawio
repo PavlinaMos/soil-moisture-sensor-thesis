@@ -1,6 +1,6 @@
 <mxfile>
   <diagram id="esp32-firmware-flowchart" name="Διάγραμμα ροής ESP32">
-    <mxGraphModel grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="800" pageHeight="800">
+    <mxGraphModel grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="800" pageHeight="970">
       <root>
         <mxCell id="0"/>
         <mxCell id="1" parent="0"/>
@@ -28,20 +28,26 @@
         <mxCell id="init" value="Αρχικοποίηση Arduino Cloud&lt;br&gt;και περιφερειακών μέτρησης" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=15;strokeWidth=1.2;" vertex="1" parent="1">
           <mxGeometry x="95" y="342" width="300" height="56" as="geometry"/>
         </mxCell>
-        <mxCell id="adc" value="ADS1115 έτοιμος;" style="rhombus;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=15;strokeWidth=1.2;" vertex="1" parent="1">
+        <mxCell id="adc" value="ADC έτοιμος;" style="rhombus;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=15;strokeWidth=1.2;" vertex="1" parent="1">
           <mxGeometry x="149" y="423" width="192" height="70" as="geometry"/>
         </mxCell>
         <mxCell id="stop" value="Διακοπή λειτουργίας" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=15;strokeWidth=1.2;" vertex="1" parent="1">
           <mxGeometry x="471" y="436" width="208" height="44" as="geometry"/>
         </mxCell>
+        <mxCell id="excitation" value="Αποστολή σήματος διέγερσης" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=15;strokeWidth=1.2;" vertex="1" parent="1">
+          <mxGeometry x="95" y="522" width="300" height="52" as="geometry"/>
+        </mxCell>
         <mxCell id="measure" value="Μέτρηση πλάτους και φάσης&lt;br&gt;στις δύο θέσεις του διακόπτη" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=15;strokeWidth=1.2;" vertex="1" parent="1">
-          <mxGeometry x="95" y="522" width="300" height="56" as="geometry"/>
+          <mxGeometry x="95" y="596" width="300" height="56" as="geometry"/>
         </mxCell>
-        <mxCell id="calculate" value="Υπολογισμός R&lt;sub&gt;p&lt;/sub&gt; (Ω) και C&lt;sub&gt;p&lt;/sub&gt; (nF)" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=15;strokeWidth=1.2;" vertex="1" parent="1">
-          <mxGeometry x="95" y="601" width="300" height="48" as="geometry"/>
+        <mxCell id="calculate" value="Υπολογισμός R&lt;sub&gt;p&lt;/sub&gt;, C&lt;sub&gt;p&lt;/sub&gt;,&lt;br&gt;ε′, ε″ και ε&lt;sub&gt;a&lt;/sub&gt;" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=15;strokeWidth=1.2;" vertex="1" parent="1">
+          <mxGeometry x="95" y="674" width="300" height="56" as="geometry"/>
         </mxCell>
-        <mxCell id="report" value="Ενημέρωση Arduino Cloud&lt;br&gt;και σειριακή έξοδος" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=15;strokeWidth=1.2;" vertex="1" parent="1">
-          <mxGeometry x="95" y="670" width="300" height="56" as="geometry"/>
+        <mxCell id="moisture" value="Εκτίμηση ογκομετρικής υγρασίας&lt;br&gt;εδάφους (θ) μέσω βαθμονόμησης" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=15;strokeWidth=1.2;" vertex="1" parent="1">
+          <mxGeometry x="95" y="752" width="300" height="56" as="geometry"/>
+        </mxCell>
+        <mxCell id="report" value="Ενημέρωση μεταβλητών Arduino Cloud&lt;br&gt;και σειριακή έξοδος" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=15;strokeWidth=1.2;" vertex="1" parent="1">
+          <mxGeometry x="95" y="830" width="300" height="56" as="geometry"/>
         </mxCell>
         <mxCell id="start-scan" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeWidth=1.2;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="start" target="scan">
           <mxGeometry relative="1" as="geometry"/>
@@ -85,21 +91,27 @@
         <mxCell id="adc-stop" value="Όχι" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeWidth=1.2;fontFamily=Arial;fontSize=13;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="adc" target="stop">
           <mxGeometry y="12" relative="1" as="geometry"/>
         </mxCell>
-        <mxCell id="adc-measure" value="Ναι" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeWidth=1.2;fontFamily=Arial;fontSize=13;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="adc" target="measure">
+        <mxCell id="adc-excitation" value="Ναι" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeWidth=1.2;fontFamily=Arial;fontSize=13;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="adc" target="excitation">
           <mxGeometry y="-17" relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="excitation-measure" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeWidth=1.2;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="excitation" target="measure">
+          <mxGeometry relative="1" as="geometry"/>
         </mxCell>
         <mxCell id="measure-calculate" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeWidth=1.2;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="measure" target="calculate">
           <mxGeometry relative="1" as="geometry"/>
         </mxCell>
-        <mxCell id="calculate-report" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeWidth=1.2;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="calculate" target="report">
+        <mxCell id="calculate-moisture" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeWidth=1.2;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="calculate" target="moisture">
           <mxGeometry relative="1" as="geometry"/>
         </mxCell>
-        <mxCell id="report-measure" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeWidth=1.2;exitX=0.5;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="report" target="measure">
-          <mxGeometry relative="1" as="geometry">
+        <mxCell id="moisture-report" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeWidth=1.2;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="moisture" target="report">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="report-measure" value="Καθυστέρηση T seconds" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeWidth=1.2;fontFamily=Arial;fontSize=13;exitX=0.5;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="report" target="measure">
+          <mxGeometry x="-0.54" y="16" relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="245" y="755"/>
-              <mxPoint x="55" y="755"/>
-              <mxPoint x="55" y="550"/>
+              <mxPoint x="245" y="923"/>
+              <mxPoint x="55" y="923"/>
+              <mxPoint x="55" y="624"/>
             </Array>
           </mxGeometry>
         </mxCell>
