@@ -26,7 +26,11 @@ No BibTeX or Biber pass is required. The bibliography is stored as a static
 `thebibliography` list, keeping compilation fast and preserving the current
 reference text and links.
 
-## Add the firmware flowchart to the thesis
+## Update the firmware flowchart
+
+The **Firmware** section in [04-sensor-design.tex](chapters/04-sensor-design.tex)
+already includes the exported PDF. To update the figure, edit the Draw.io
+source, replace the PDF, and rebuild.
 
 1. Open [firmware-flowchart.drawio](figures/firmware-flowchart.drawio) in
    Draw.io. Drag boxes to move them, double-click to edit their Greek labels,
@@ -36,28 +40,12 @@ reference text and links.
    and save as `figures/firmware-flowchart.pdf` inside the thesis folder.
    Check that the PDF contains the complete diagram on one page.
    [Draw.io print-to-PDF guide](https://www.drawio.com/docs/manual/export/pdf-print-to/)
-3. In [04-sensor-design.tex](chapters/04-sensor-design.tex), add the figure
-   block below at the end of the **Firmware** section, before **Arduino
-   Cloud**. Replace the draft sentence that refers to the flowchart with
-   `Το διάγραμμα ροής του firmware παρουσιάζεται στο Σχήμα~\ref{fig:firmware-flowchart}.`
-   LaTeX will fill in the figure number.
-
-   ~~~latex
-   \begin{figure}[!htbp]
-     \centering
-     \includegraphics[width=0.75\textwidth]{figures/firmware-flowchart.pdf}
-     \caption{Διάγραμμα ροής του firmware του ESP32.}
-     \label{fig:firmware-flowchart}
-   \end{figure}
-   ~~~
-
-4. Open `main.tex` in VS Code and choose **LaTeX Workshop: Build with
+3. Open `main.tex` in VS Code and choose **LaTeX Workshop: Build with
    recipe → latexmk**, or run `latexmk -pdf main.tex` from the thesis folder.
    Check the figure and its reference in the rebuilt PDF.
 
-For later edits, save the `.drawio` file, replace the figure PDF with a fresh
-export under the same name, and rebuild. Keep both files with the thesis once
-the figure is included.
+Keep the `.drawio` source and exported figure PDF together when committing
+diagram edits.
 
 ## Preserved document decisions
 
