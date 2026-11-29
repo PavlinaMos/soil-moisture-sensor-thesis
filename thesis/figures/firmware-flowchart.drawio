@@ -1,0 +1,109 @@
+<mxfile>
+  <diagram id="esp32-firmware-flowchart" name="Διάγραμμα ροής ESP32">
+    <mxGraphModel grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="800" pageHeight="800">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="start" value="Εκκίνηση ESP32" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=15;strokeWidth=1.2;" vertex="1" parent="1">
+          <mxGeometry x="147" y="30" width="196" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="scan" value="Αναζήτηση και δοκιμή&lt;br&gt;αποθηκευμένων δικτύων Wi-Fi" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=15;strokeWidth=1.2;" vertex="1" parent="1">
+          <mxGeometry x="95" y="87" width="300" height="56" as="geometry"/>
+        </mxCell>
+        <mxCell id="known" value="Συνδέθηκε;" style="rhombus;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=15;strokeWidth=1.2;" vertex="1" parent="1">
+          <mxGeometry x="167" y="163" width="156" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="portal" value="Άνοιγμα σελίδας&lt;br&gt;ρύθμισης Wi-Fi" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=15;strokeWidth=1.2;" vertex="1" parent="1">
+          <mxGeometry x="452" y="165" width="246" height="56" as="geometry"/>
+        </mxCell>
+        <mxCell id="configured" value="Συνδέθηκε;" style="rhombus;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=15;strokeWidth=1.2;" vertex="1" parent="1">
+          <mxGeometry x="497" y="252" width="156" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="save" value="Αποθήκευση δικτύου" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=15;strokeWidth=1.2;" vertex="1" parent="1">
+          <mxGeometry x="452" y="345" width="246" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="restart" value="Επανεκκίνηση" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=15;strokeWidth=1.2;" vertex="1" parent="1">
+          <mxGeometry x="478" y="93" width="194" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="init" value="Αρχικοποίηση Arduino Cloud&lt;br&gt;και περιφερειακών μέτρησης" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=15;strokeWidth=1.2;" vertex="1" parent="1">
+          <mxGeometry x="95" y="342" width="300" height="56" as="geometry"/>
+        </mxCell>
+        <mxCell id="adc" value="ADS1115 έτοιμος;" style="rhombus;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=15;strokeWidth=1.2;" vertex="1" parent="1">
+          <mxGeometry x="149" y="423" width="192" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="stop" value="Διακοπή λειτουργίας" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=15;strokeWidth=1.2;" vertex="1" parent="1">
+          <mxGeometry x="471" y="436" width="208" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="measure" value="Μέτρηση πλάτους και φάσης&lt;br&gt;στις δύο θέσεις του διακόπτη" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=15;strokeWidth=1.2;" vertex="1" parent="1">
+          <mxGeometry x="95" y="522" width="300" height="56" as="geometry"/>
+        </mxCell>
+        <mxCell id="calculate" value="Υπολογισμός R&lt;sub&gt;p&lt;/sub&gt; (Ω) και C&lt;sub&gt;p&lt;/sub&gt; (nF)" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=15;strokeWidth=1.2;" vertex="1" parent="1">
+          <mxGeometry x="95" y="601" width="300" height="48" as="geometry"/>
+        </mxCell>
+        <mxCell id="report" value="Ενημέρωση Arduino Cloud&lt;br&gt;και σειριακή έξοδος" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=15;strokeWidth=1.2;" vertex="1" parent="1">
+          <mxGeometry x="95" y="670" width="300" height="56" as="geometry"/>
+        </mxCell>
+        <mxCell id="start-scan" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeWidth=1.2;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="start" target="scan">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="scan-known" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeWidth=1.2;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="scan" target="known">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="known-portal" value="Όχι" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeWidth=1.2;fontFamily=Arial;fontSize=13;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="known" target="portal">
+          <mxGeometry y="12" relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="portal-configured" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeWidth=1.2;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="portal" target="configured">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="configured-save" value="Ναι" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeWidth=1.2;fontFamily=Arial;fontSize=13;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="configured" target="save">
+          <mxGeometry y="17" relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="configured-restart" value="Όχι" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeWidth=1.2;fontFamily=Arial;fontSize=13;exitX=1;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="configured" target="restart">
+          <mxGeometry x="-0.73" y="12" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="735" y="282"/>
+              <mxPoint x="735" y="115"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="restart-start" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeWidth=1.2;exitX=0.5;exitY=0;entryX=1;entryY=0.5;" edge="1" parent="1" source="restart" target="start">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="575" y="52"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="known-init" value="Ναι" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeWidth=1.2;fontFamily=Arial;fontSize=13;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="known" target="init">
+          <mxGeometry y="-17" relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="save-init" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeWidth=1.2;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="save" target="init">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="init-adc" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeWidth=1.2;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="init" target="adc">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="adc-stop" value="Όχι" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeWidth=1.2;fontFamily=Arial;fontSize=13;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="adc" target="stop">
+          <mxGeometry y="12" relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="adc-measure" value="Ναι" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeWidth=1.2;fontFamily=Arial;fontSize=13;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="adc" target="measure">
+          <mxGeometry y="-17" relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="measure-calculate" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeWidth=1.2;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="measure" target="calculate">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="calculate-report" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeWidth=1.2;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="calculate" target="report">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="report-measure" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeWidth=1.2;exitX=0.5;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="report" target="measure">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="245" y="755"/>
+              <mxPoint x="55" y="755"/>
+              <mxPoint x="55" y="550"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
