@@ -1,4 +1,4 @@
-# Soil Moisture Sensor Thesis
+# Soil Moisture Sensor Thesis *Testing*
 
 This repository contains the soil-moisture measurement project:
 
