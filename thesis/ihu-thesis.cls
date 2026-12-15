@@ -55,7 +55,12 @@
   singlelinecheck=false,
   skip=6pt
 }
-\captionsetup[table]{position=bottom}
+\captionsetup[table]{position=top}
+\RequirePackage{cite}
+% IEEE uses one pair of brackets per number, including the ends of a range.
+\renewcommand{\citepunct}{],\penalty\citepunctpenalty\ [}
+\renewcommand{\citedash}{]--[}
+\RequirePackage{xurl}
 \RequirePackage[unicode,hidelinks,bookmarks=false,pdfpagelabels=false,pageanchor=false]{hyperref}
 \newcommand{\figref}[1]{\hyperref[#1]{\figurename~\ref*{#1}}}
 \newcommand{\tabref}[1]{\hyperref[#1]{\tablename~\ref*{#1}}}
