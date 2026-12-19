@@ -225,20 +225,18 @@ void setup() {
 }
 
 void loop() {
- // ArduinoCloud.update();
+ ArduinoCloud.update();
 
-  digitalWrite(controlPin, HIGH);
- // cloudDelay(2500);
-delay(3000);
+digitalWrite(controlPin, HIGH);
+cloudDelay(2500);
 
   adc0 = ads.readADC_SingleEnded(0);
   adc2 = ads.readADC_SingleEnded(2);
   Vmag1 = ads.computeVolts(adc2);
   Vphase1 = ads.computeVolts(adc0);
 
-  digitalWrite(controlPin, LOW);
- // cloudDelay(2500);
- delay(4000);
+digitalWrite(controlPin, LOW);
+cloudDelay(2500);
 
   adc0 = ads.readADC_SingleEnded(0);
   adc2 = ads.readADC_SingleEnded(2);
@@ -254,7 +252,7 @@ delay(3000);
 
   rp = Rp;
   cp = Cp_nF;
-  //ArduinoCloud.update();
+  ArduinoCloud.update();
 
   e_prime = ( Cp_nF * 1e-9f ) / ( kg * (8.854 * 1e-12f ));
   e_double_prime = 1.0f / (rp * kg * 2.0f * pi * frequency * (8.854 * 1e-12f ) );
@@ -290,6 +288,6 @@ delay(3000);
  
  
  
-  // cloudDelay(4000);
-  delay(5000);
+ cloudDelay(2500);
+  
 }

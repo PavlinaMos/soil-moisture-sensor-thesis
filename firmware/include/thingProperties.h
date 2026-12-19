@@ -17,5 +17,5 @@ inline void initProperties() {
   ArduinoCloud.setSecretDeviceKey(DEVICE_KEY);
   ArduinoCloud.addProperty(rp, READ, 10 * SECONDS, NULL);
   ArduinoCloud.addProperty(cp, READ, 10 * SECONDS, NULL);
- // ArduinoCloud.addProperty(theta, READ, 10 * SECONDS, NULL);
+  ArduinoCloud.addProperty(theta, READ, 10 * SECONDS, NULL);
 }
