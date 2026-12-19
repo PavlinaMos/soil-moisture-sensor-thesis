@@ -55,7 +55,13 @@
   singlelinecheck=false,
   skip=6pt
 }
-\captionsetup[table]{position=bottom}
+\captionsetup[table]{position=top}
+\RequirePackage{cite}
+\renewcommand{\citepunct}{],\penalty\citepunctpenalty\ [}
+\renewcommand{\citedash}{]--[}
+\RequirePackage{xurl}
+% Keep sources with their figures, out of the list of figures.
+\newcommand{\sourcecaption}[2]{\caption[#1.]{#1~\cite{#2}.}}
 \RequirePackage[unicode,hidelinks,bookmarks=false,pdfpagelabels=false,pageanchor=false]{hyperref}
 \newcommand{\figref}[1]{\hyperref[#1]{\figurename~\ref*{#1}}}
 \newcommand{\tabref}[1]{\hyperref[#1]{\tablename~\ref*{#1}}}
