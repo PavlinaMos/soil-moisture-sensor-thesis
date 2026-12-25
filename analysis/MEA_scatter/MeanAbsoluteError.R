@@ -4,9 +4,9 @@
 # ==========================================
 
 # 1. Enter your measurements manually
-sensor_measurements <- c(0.055, 0.071, 0.083, 0.11, 0.132, 0.181, 0.234, 0.27, 0.312, 0.318, 0.32)
+sensor_measurements <- c(0.064, 0.071, 0.083, 0.11, 0.132, 0.181, 0.234, 0.27, 0.312, 0.318, 0.32)
 
-teros12_measurements <- c(0.064, 0.081, 0.09, 0.1, 0.128, 0.171, 0.21, 0.272, 0.294, 0.314, 0.338)
+teros12_measurements <- c(0.055, 0.081, 0.09, 0.1, 0.128, 0.171, 0.21, 0.272, 0.294, 0.314, 0.338)
 
 # 2. Check that both sets have the same number of values
 if (length(sensor_measurements) != length(teros12_measurements)) {
