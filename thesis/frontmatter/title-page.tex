@@ -1,35 +1,36 @@
 \thispagestyle{empty}
 \begin{center}
-  \vspace*{0.35cm}
-  \includegraphics[width=6.2cm]{assets/ihu-wordmark.png}
+  \setlength{\parskip}{0pt}
+  \includegraphics[width=5.3cm]{assets/ihu-wordmark.png}\par
 
-  \vspace{0.9cm}
-  {\fontsize{16}{19}\selectfont \schoolgr\par}
-  \vspace{0.45cm}
-  {\fontsize{16}{20}\selectfont \departmentgr\par}
+  \vspace{0.95cm}
+  {\fontsize{16bp}{18.5bp}\selectfont
+    \schoolgr\\
+    \parbox[t]{0.70\textwidth}{\centering\departmentgr\par}\par}
+
+  \vspace{2.1cm}
+  {\fontsize{16bp}{18.5bp}\selectfont
+    ΔΙΠΛΩΜΑΤΙΚΗ ΕΡΓΑΣΙΑ\par
+    \vspace{0.35cm}
+    \parbox{0.65\textwidth}{\centering «\thesistitlegr»\par}\par}
 
   \vfill
-  {\fontsize{16}{19}\selectfont ΔΙΠΛΩΜΑΤΙΚΗ ΕΡΓΑΣΙΑ\par}
-  \vspace{0.6cm}
-  \parbox{0.72\textwidth}{\centering\bfseries\fontsize{18}{22}\selectfont\thesistitlegr}\par
 
-  \vfill
   \begin{minipage}[t]{0.46\textwidth}
-    \raggedright\bfseries
+    \raggedright
     Της φοιτήτριας\\
-    \studentnamecover\\
+    \textbf{\studentnamecover}\\
     Αριθμός Μητρώου: \studentid
   \end{minipage}%
   \hfill
   \begin{minipage}[t]{0.46\textwidth}
-    \raggedleft\bfseries
+    \raggedleft
     Επιβλέπων\\
-    \supervisorcover\\
-    ΒΑΘΜΙΔΑ\\
-    \supervisorrank
-  \end{minipage}
+    \textbf{\supervisorcover}\\
+    Βαθμίδα: \supervisorrank
+  \end{minipage}\par
 
   \vfill
-  {\bfseries \submissiondate\par}
+  \submissiondate\par
 \end{center}
 \clearpage

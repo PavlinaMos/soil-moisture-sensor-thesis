@@ -1,4 +1,4 @@
-% !TeX program = pdflatex
+% !TeX program = xelatex
 \documentclass{ihu-thesis}
 
 \input{metadata}
@@ -9,14 +9,18 @@
 \frontmatter
 \pagestyle{frontmatter}
 \input{frontmatter/declaration}
+\input{frontmatter/prologue}
 \input{frontmatter/abstract-gr}
 \input{frontmatter/abstract-en}
+\input{frontmatter/acknowledgements}
 
 \tableofcontents
 \clearpage
+\phantomsection
 \addcontentsline{toc}{chapter}{Κατάλογος Σχημάτων}
 \listoffigures
 \clearpage
+\phantomsection
 \addcontentsline{toc}{chapter}{Κατάλογος Πινάκων}
 \listoftables
 \clearpage

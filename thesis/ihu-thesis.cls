@@ -1,5 +1,5 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesClass{ihu-thesis}[2026/07/28 IHU thesis class, fast pdfLaTeX edition]
+\ProvidesClass{ihu-thesis}[2026/07/28 IHU thesis class]
 
 \LoadClass[11pt,a4paper,twoside,openany]{book}
 
@@ -16,12 +16,20 @@
   \clearpage
   \@mainmatterfalse}
 
-\RequirePackage[utf8]{inputenc}
-\RequirePackage[LGR,T1]{fontenc}
-\RequirePackage{textalpha}
-\RequirePackage{tempora}
+\RequirePackage[no-math]{fontspec}
+% Keep NewTX's matching operator font for the existing equations.
+\renewcommand{\rmdefault}{minntx}
 \RequirePackage{newtxmath}
-\RequirePackage{textcomp}
+\setmainfont{Times New Roman}
+\renewcommand{\ttdefault}{\rmdefault}
+\AtBeginDocument{\language=\l@monogreek}
+
+% Use 11 PDF points with the standard book baseline before stretching.
+\NewCommandCopy{\ihu@normalsize}{\normalsize}
+\renewcommand{\normalsize}{\ihu@normalsize\fontsize{11bp}{13.6pt}\selectfont}
+
+% XeTeX reads the adjacent Greek word as part of the command in Chapter 5.
+\newcommand{\parΓια}{\par Για}
 
 \RequirePackage[
   a4paper,
@@ -30,13 +38,13 @@
   inner=2.5cm,
   outer=2.5cm,
   headheight=15pt,
-  headsep=0.75cm,
+  headsep=\dimexpr1.25cm-15pt\relax,
   footskip=1.25cm
 ]{geometry}
 \RequirePackage{setspace}
 \setstretch{1.20}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{0.38\baselineskip}
+\setlength{\parskip}{0.5\baselineskip}
 \emergencystretch=3em
 \raggedbottom
 
@@ -133,16 +141,10 @@
 \renewcommand{\bibname}{ΒΙΒΛΙΟΓΡΑΦΙΑ}
 
 \RequirePackage{fancyhdr}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[LE]{\small\nouppercase{\leftmark}}
-\fancyhead[RO]{\small\nouppercase{\rightmark}}
-\fancyfoot[C]{\thepage}
-\renewcommand{\headrulewidth}{0pt}
-\renewcommand{\footrulewidth}{0pt}
 \renewcommand{\chaptermark}[1]{\markboth{Κεφάλαιο \thechapter}{#1}}
 \renewcommand{\sectionmark}[1]{}
-\fancypagestyle{plain}{%
+% Restore the chapter headers when switching back from the front matter.
+\fancypagestyle{fancy}{%
   \fancyhf{}
   \fancyhead[LE]{\small\nouppercase{\leftmark}}
   \fancyhead[RO]{\small\nouppercase{\rightmark}}
@@ -150,6 +152,7 @@
   \renewcommand{\headrulewidth}{0pt}
   \renewcommand{\footrulewidth}{0pt}
 }
+\fancypagestyle{plain}[fancy]{}
 \fancypagestyle{frontmatter}{%
   \fancyhf{}
   \fancyfoot[C]{\thepage}
